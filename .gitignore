@@ -44,6 +44,3 @@ yarn-error.*
 # EAS build artifacts (45MB each)
 *.aab
 *.apk
-
-# Claude Code 로컬 설정 (이 기기의 권한 허용 목록)
-.claude/settings.json

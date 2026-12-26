@@ -470,8 +470,13 @@ npx expo start          # 개발 서버. w=웹, 카메라앱으로 QR 스캔=실
 node test-settle.mjs    # 정산 엔진 단위 테스트 (94개)
 cd server && wrangler deploy   # 공유 서버 배포 (Cloudflare 로그인 필요)
 eas build -p android --profile production --non-interactive   # versionCode 자동 증가 → .aab(43MB)
+
+# ★ 안드로이드를 올렸으면 아이폰용 웹 빌드도 같이 내보낸다. 자동이 아니다.
+npx expo export --platform web --output-dir ~/projects/apps/trippay/app
+cd ~/projects/apps/trippay && git add app && git commit -m "Rebuild the web app" && git push
 ```
 빌드 후 Play Console **내부 테스트 트랙**에 올려 본인 기기로 확인하고, 같은 번들을 프로덕션으로 승격한다.
+**그리고 웹도 다시 내보낸다** — 안 하면 아이폰 쪽만 옛 버전으로 남는다(상세는 「아이폰 웹 빌드」).
 `eas.json`의 `appVersionSource: "remote"`라 **versionCode는 EAS 서버가 관리** — `app.json`의 `versionCode: 1`은 무시되는 값이니 손대지 말 것.
 사용자에게 보이는 버전은 `app.json`의 `version`과 App.js 랜딩의 "TripPay v1.2.4" 문자열 **두 곳**이라, 올릴 땐 같이 올린다.
 

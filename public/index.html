@@ -16,6 +16,18 @@
     <meta name="application-name" content="TripPay" />
     <meta name="theme-color" content="#1a3a5c" />
 
+    <!--
+      홈 화면 아이콘으로 열 때 주소창 없이 띄운다.
+      ★ viewport 에 viewport-fit=cover 를 넣지 말 것.
+        넣으면 화면이 노치·홈 인디케이터 밑까지 번지는데, 웹에서는 safe-area 값이 0으로 잡혀
+        (react-native-safe-area-context 가 못 읽는다) 글자와 버튼이 가린다.
+        안 넣으면 iOS 가 알아서 안전 영역 안쪽에만 그려 준다.
+      ★ status-bar-style 도 black-translucent 를 쓰지 말 것 — 같은 이유로 내용이 상태바 밑으로 들어간다.
+    -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
     <!-- react-native-web 권장 리셋: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
       /* These styles make the body full-height */
@@ -26,6 +38,9 @@
       /* These styles disable body scrolling if you are using <ScrollView> */
       body {
         overflow: hidden;
+        /* 주소창 없이 띄울 때 홈 인디케이터 쪽에 남는 띠의 색이다.
+           탭 화면(MainScreen) 배경과 같은 값으로 맞춰 둔다. */
+        background-color: #f0eee8;
       }
       /* These styles make the root element full-height */
       #root {

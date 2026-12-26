@@ -361,6 +361,15 @@ play_assets/         스토어 스크린샷·아이콘·피처 그래픽
 - 잔액 계산 중복은 **2026-08-30에 `balances.js`로 통일 완료**(그 전까지 HomeTab·SettleTab이 같은 20여 줄을 각자 들고 있었다). avgRate는 2026-08-04에 `getAvgRate`로 먼저 통일했다.
 - 공유 뷰어는 별도 리포 `LeoInKang/travel-expense-app`의 `view.html`(로컬 클론 `~/projects/apps/trippay`). 정산 로직을 `settle.js`에서 그대로 이식해 뒀으니 **엔진을 고치면 뷰어도 같이 고쳐야 한다.** 다통화 페이로드(`currencies`·`rates`·`balance.byCurrency`)를 읽도록 2026-08-30에 함께 고쳤고, 옛 페이로드(`country`·`avgRate`·`cardBal`)도 계속 읽는다.
 - 워커가 `GET /s/:id`에서 Pages의 `view.html`을 가져와 서빙한다. 즉 **뷰어를 고치면 Pages에 푸시해야 반영**된다(워커 재배포는 불필요).
+- **같은 리포에 지금 뭐가 사는지**(2026-12-26 정리 후):
+  · `view.html` — 공유 뷰어. **워커가 쓰므로 절대 건드리지 말 것.**
+  · `app/` — **아이폰용 웹 빌드**(위 「아이폰 웹 빌드」). Expo 내보내기 결과라 손으로 고치지 말고 다시 내보낼 것.
+  · `.nojekyll` — `app/_expo/` 가 Pages 에서 무시되지 않게 하는 파일. 지우면 웹 빌드가 빈 화면이 된다.
+  · `share.html` — 옛 공유 페이지. `view.html` 로 대체됐고 쓰이지 않는다.
+  · `TripPay_인계문서.md` — 2026-05-11 기록. 지금 기준으로는 낡았고 맨 위에 그 경고가 붙어 있다.
+  · **`index.html`(2026-04 웹앱)은 2026-12-26 삭제했다** — `app/` 이 모든 면에서 낫고, 공유 버튼은
+    JSONBin 폐기로 이미 죽어 있었다. **그래서 `/travel-expense-app/` 루트는 지금 404다(의도된 것).**
+    되살리려면 `git checkout feb779b~1 -- index.html`.
 - `settle.js` 상단 주석에 "(회비 + 선결제)"가 남아 있으나 선결제는 스코프에서 제거됨(코드는 무관).
 - 미디어 라이브러리에 옛 이름 스크린샷(1~5.jpg) 잔존. 스토어에는 새 버전만 적용됨, 정리는 선택.
 - `.bak` 파일이 곳곳에 있으나 `.gitignore` 처리됨. 새로 만들지 말 것(이력은 git).

@@ -44,6 +44,9 @@
       "eas": {
         "projectId": "3d6bc013-393a-4523-a6da-b69c1013e499"
       }
+    },
+    "experiments": {
+      "baseUrl": "/travel-expense-app/app"
     }
   }
 }
